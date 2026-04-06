@@ -1,0 +1,33 @@
+{
+  "id": "roundabout",
+  "name": "Urban Roundabout",
+  "description": "Single-lane roundabout with entering and circulating conflicts.",
+  "topology": {
+    "type": "roundabout",
+    "length_m": 1700,
+    "lanes": 2,
+    "lane_width_m": 3.8,
+    "segment_count": 4
+  },
+  "spawn_profile": {
+    "inflow_vph": 2400,
+    "onramp_vph": 0,
+    "truck_percent": 6
+  },
+  "speed_limits": {
+    "mainline_kmh": 50
+  },
+  "signal_cycles": [],
+  "event_zones": [
+    {
+      "id": "yield_zone",
+      "start_m": 460,
+      "end_m": 620,
+      "type": "yield"
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}

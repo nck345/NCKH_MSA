@@ -1,0 +1,40 @@
+{
+  "id": "signalized_intersection",
+  "name": "Signalized Intersection",
+  "description": "Arterial signal control with fixed cycle and queue spillback risk.",
+  "topology": {
+    "type": "intersection",
+    "length_m": 1900,
+    "lanes": 3,
+    "lane_width_m": 3.8,
+    "segment_count": 4
+  },
+  "spawn_profile": {
+    "inflow_vph": 3200,
+    "onramp_vph": 0,
+    "truck_percent": 9
+  },
+  "speed_limits": {
+    "mainline_kmh": 70
+  },
+  "signal_cycles": [
+    {
+      "id": "main_intersection",
+      "position_m": 920,
+      "cycle_s": 80,
+      "red_s": 28
+    }
+  ],
+  "event_zones": [
+    {
+      "id": "approach",
+      "start_m": 780,
+      "end_m": 940,
+      "type": "signal_approach"
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}

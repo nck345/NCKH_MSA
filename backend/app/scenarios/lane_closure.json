@@ -1,0 +1,34 @@
+{
+  "id": "lane_closure",
+  "name": "Lane Closure",
+  "description": "Work-zone lane closure requiring early lane-changing and cooperation.",
+  "topology": {
+    "type": "corridor",
+    "length_m": 2100,
+    "lanes": 3,
+    "lane_width_m": 4.0,
+    "segment_count": 4
+  },
+  "spawn_profile": {
+    "inflow_vph": 3600,
+    "onramp_vph": 0,
+    "truck_percent": 12
+  },
+  "speed_limits": {
+    "mainline_kmh": 90
+  },
+  "signal_cycles": [],
+  "event_zones": [
+    {
+      "id": "closure",
+      "start_m": 1200,
+      "end_m": 1550,
+      "type": "lane_closure",
+      "lane_closed": 2
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}

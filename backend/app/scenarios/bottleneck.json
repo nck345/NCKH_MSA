@@ -1,0 +1,33 @@
+{
+  "id": "bottleneck",
+  "name": "Freeway Bottleneck",
+  "description": "Capacity drop section with reduced speed and local congestion shockwaves.",
+  "topology": {
+    "type": "corridor",
+    "length_m": 2200,
+    "lanes": 3,
+    "lane_width_m": 4.0,
+    "segment_count": 4
+  },
+  "spawn_profile": {
+    "inflow_vph": 3900,
+    "onramp_vph": 0,
+    "truck_percent": 8
+  },
+  "speed_limits": {
+    "mainline_kmh": 100
+  },
+  "signal_cycles": [],
+  "event_zones": [
+    {
+      "id": "capacity_drop",
+      "start_m": 980,
+      "end_m": 1320,
+      "type": "bottleneck"
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}

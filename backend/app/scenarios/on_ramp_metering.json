@@ -1,0 +1,41 @@
+{
+  "id": "on_ramp_metering",
+  "name": "On-Ramp Metering",
+  "description": "Mainline freeway with a controlled on-ramp merge.",
+  "topology": {
+    "type": "onramp",
+    "length_m": 2400,
+    "lanes": 4,
+    "lane_width_m": 4.0,
+    "segment_count": 5
+  },
+  "spawn_profile": {
+    "inflow_vph": 4500,
+    "onramp_vph": 1200,
+    "truck_percent": 10
+  },
+  "speed_limits": {
+    "mainline_kmh": 108,
+    "onramp_kmh": 60
+  },
+  "signal_cycles": [
+    {
+      "id": "ramp_meter",
+      "position_m": 620,
+      "cycle_s": 9,
+      "red_s": 6
+    }
+  ],
+  "event_zones": [
+    {
+      "id": "merge_zone",
+      "start_m": 560,
+      "end_m": 840,
+      "type": "merge"
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}

@@ -1,0 +1,229 @@
+:root {
+  --bg: #e3e6e8;
+  --panel: #f5f7f8;
+  --panel-border: #c7cdd2;
+  --text: #1f2a33;
+  --accent: #0d5a87;
+  --accent-muted: #2b7cae;
+  --lane: #bcc2c7;
+  --road-dark: #70767d;
+  --grass-1: #4f7f49;
+  --grass-2: #628f53;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, #fafafa 0, #f1f1f1 30%, #d8dde2 100%),
+    linear-gradient(120deg, #dce3e8, #c8d1d8);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(620px, 1fr) minmax(320px, 420px);
+  gap: 10px;
+  padding: 10px;
+  height: 100vh;
+}
+
+.sim-panel {
+  border: 1px solid #8f989f;
+  background: linear-gradient(180deg, #d0d5d9, #b9c1c7);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+}
+
+.sim-header {
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #9da7af;
+  background: rgba(236, 240, 242, 0.85);
+}
+
+.sim-clock span {
+  margin-right: 8px;
+  font-size: 13px;
+  color: #36414c;
+}
+
+.sim-clock strong {
+  font-size: 24px;
+  letter-spacing: 0.5px;
+}
+
+.sim-kpi {
+  display: flex;
+  gap: 12px;
+}
+
+.sim-kpi div {
+  background: #f5f8fa;
+  border: 1px solid #a9b4bd;
+  border-radius: 4px;
+  padding: 6px 10px;
+  min-width: 106px;
+  text-align: right;
+}
+
+.sim-kpi span {
+  display: block;
+  font-size: 11px;
+  color: #44515f;
+}
+
+#sim-canvas {
+  min-height: 0;
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.06), transparent 30%),
+    radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.08), transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      var(--grass-1) 0,
+      var(--grass-1) 6px,
+      var(--grass-2) 6px,
+      var(--grass-2) 12px
+    );
+}
+
+.sim-footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #909ba5;
+  background: #eceff1;
+}
+
+.incident {
+  padding: 8px 10px;
+  border-right: 1px solid #c2c9ce;
+}
+
+.incident:last-child {
+  border-right: none;
+}
+
+.incident span {
+  display: block;
+  font-size: 11px;
+  color: #4b5969;
+}
+
+.incident strong {
+  font-size: 19px;
+}
+
+.control-panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 14px 14px 40px;
+  overflow-y: auto;
+}
+
+.control-panel h1,
+.control-panel h2 {
+  margin: 8px 0 12px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #2c3550;
+}
+
+.control-panel h1 {
+  font-size: 29px;
+  line-height: 1.1;
+}
+
+.build-tag {
+  margin-top: -2px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: #3d5d7b;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.control-panel h2 {
+  margin-top: 20px;
+  font-size: 31px;
+  font-style: italic;
+}
+
+.control-group {
+  margin-bottom: 14px;
+}
+
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.map-layout {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #4b5b6c;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+button {
+  border: 1px solid #335f7c;
+  background: linear-gradient(180deg, #2b7cae, #195b83);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: linear-gradient(180deg, #3a89ba, #236995);
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aab3bc;
+  border-radius: 4px;
+}
+
+.toggle-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4f5b67;
+}
+
+@media (max-width: 1120px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(420px, 58vh) auto;
+    height: auto;
+  }
+}

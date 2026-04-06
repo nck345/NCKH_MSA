@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NCKH_MSA Traffic Simulation</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js" defer></script>
+  <script src="/static/app.js?v=20260406-1" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="sim-panel">
+      <header class="sim-header">
+        <div class="sim-clock">
+          <span>Time</span>
+          <strong id="clock-value">0.0 s</strong>
+        </div>
+        <div class="sim-kpi">
+          <div><span>Flow</span><strong id="kpi-flow">0 veh/h</strong></div>
+          <div><span>Speed</span><strong id="kpi-speed">0 km/h</strong></div>
+          <div><span>Density</span><strong id="kpi-density">0 veh/km</strong></div>
+        </div>
+      </header>
+      <div id="sim-canvas"></div>
+      <footer class="sim-footer">
+        <div class="incident">
+          <span>Collisions</span>
+          <strong id="incident-collision">0</strong>
+        </div>
+        <div class="incident">
+          <span>Near Miss</span>
+          <strong id="incident-nearmiss">0</strong>
+        </div>
+        <div class="incident">
+          <span>Throughput</span>
+          <strong id="incident-throughput">0</strong>
+        </div>
+        <div class="incident">
+          <span>Mean Reward</span>
+          <strong id="training-reward">0.00</strong>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="control-panel">
+      <h1>Traffic Flow and General</h1>
+      <div class="build-tag">Renderer v2-topology</div>
+
+      <div class="control-group">
+        <label for="map-select">Scenario</label>
+        <select id="map-select"></select>
+        <div class="map-layout">
+          Layout: <strong id="map-layout-type">corridor</strong>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="btn-start">Start</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+
+      <div class="control-group">
+        <label for="slider-inflow">Inflow <span id="label-inflow">4500 veh/h</span></label>
+        <input id="slider-inflow" type="range" min="1200" max="5500" value="4500" step="50" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-onramp">Onramp Flow <span id="label-onramp">1200 veh/h</span></label>
+        <input id="slider-onramp" type="range" min="0" max="2000" value="1200" step="25" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-truck">Truck Perc <span id="label-truck">10%</span></label>
+        <input id="slider-truck" type="range" min="0" max="30" value="10" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-timewarp">Timewarp <span id="label-timewarp">1.0x</span></label>
+        <input id="slider-timewarp" type="range" min="0.5" max="6" value="1" step="0.1" />
+      </div>
+
+      <h2>Car-Following Behavior</h2>
+
+      <div class="control-group">
+        <label for="slider-vmax">Max Speed v0 <span id="label-vmax">108 km/h</span></label>
+        <input id="slider-vmax" type="range" min="40" max="140" value="108" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-accel">Max Accel a <span id="label-accel">2.5 m/s²</span></label>
+        <input id="slider-accel" type="range" min="0.3" max="4.0" value="2.5" step="0.1" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-brake">Max Brake b <span id="label-brake">4.5 m/s²</span></label>
+        <input id="slider-brake" type="range" min="1.0" max="8.0" value="4.5" step="0.1" />
+      </div>
+
+      <h2>Lane-Changing Behavior</h2>
+
+      <div class="control-group">
+        <label for="slider-politeness">Politeness <span id="label-politeness">0.10</span></label>
+        <input id="slider-politeness" type="range" min="0" max="1" value="0.1" step="0.01" />
+      </div>
+
+      <div class="control-group">
+        <label for="slider-lc-threshold">LC Threshold <span id="label-lc-threshold">0.40</span></label>
+        <input id="slider-lc-threshold" type="range" min="0" max="1.2" value="0.4" step="0.01" />
+      </div>
+
+      <div class="control-group toggle-group">
+        <label for="toggle-learning">Online Learning</label>
+        <input id="toggle-learning" type="checkbox" checked />
+      </div>
+
+      <p class="note">
+        Shared-policy multi-agent learning. Every vehicle is an agent instance with online updates.
+      </p>
+    </aside>
+  </div>
+</body>
+</html>

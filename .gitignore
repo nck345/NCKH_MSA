@@ -35,6 +35,7 @@ pip-wheel-metadata/
 
 # Local runtime data (simulation telemetry, db, parquet)
 data/
+sim-*
 *.duckdb
 *.db
 *.sqlite

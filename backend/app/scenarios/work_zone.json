@@ -1,0 +1,46 @@
+{
+  "id": "work_zone",
+  "name": "Work Zone Dynamic",
+  "description": "Temporary work-zone with reduced speed and warning area.",
+  "topology": {
+    "type": "corridor",
+    "length_m": 2300,
+    "lanes": 3,
+    "lane_width_m": 3.9,
+    "segment_count": 4
+  },
+  "spawn_profile": {
+    "inflow_vph": 3400,
+    "onramp_vph": 300,
+    "truck_percent": 14
+  },
+  "speed_limits": {
+    "mainline_kmh": 85
+  },
+  "signal_cycles": [
+    {
+      "id": "portable_signal",
+      "position_m": 1320,
+      "cycle_s": 65,
+      "red_s": 24
+    }
+  ],
+  "event_zones": [
+    {
+      "id": "warning",
+      "start_m": 980,
+      "end_m": 1260,
+      "type": "warning_signage"
+    },
+    {
+      "id": "work_area",
+      "start_m": 1260,
+      "end_m": 1620,
+      "type": "work_zone"
+    }
+  ],
+  "defaults": {
+    "timewarp": 1.0,
+    "learning_enabled": true
+  }
+}
